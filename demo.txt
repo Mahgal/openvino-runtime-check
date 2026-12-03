@@ -1,0 +1,10 @@
+openvino-runtime-check  examples/demo-repo
+pin: openvino==2026.5.0  (requirements.txt) -> pin allows 2026.5: removed imports break now
+Location                           Kind               Replacement
+------------------------------------------------------------------------------
+app.py:1                           removed-import     from openvino import Core
+    found: from openvino.runtime import Core
+model.py:4                         removed-enum       openvino.Type.dynamic
+    found: ov.Type.undefined
+
+2 removed use(s) found. They raise ImportError/AttributeError on openvino 2026.5.
